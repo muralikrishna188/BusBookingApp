@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Route {
+  id            String    @id @default(cuid())
+  origin        String
+  destination   String
+  departureTime DateTime
+  duration      String
+  price         Float
+  description   String
+  bookings      Booking[]
+}
+
+model Booking {
+  id            String   @id @default(cuid())
+  route         Route    @relation(fields: [routeId], references: [id])
+  routeId       String
+  passengerName String
+  contactEmail  String
+  seats         Int
+  createdAt     DateTime @default(now())
+}
